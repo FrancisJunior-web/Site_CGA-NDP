@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demander un rendez-vous – CGA NDP</title>
+<meta name="description" content="Demandez un rendez-vous avec le CGA NDP à Yaoundé ou Douala : adhésion, suivi fiscal, suivi comptable, accompagnement administratif.">
+<link rel="icon" href="assets/icone.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=2">
+</head><body>
+<div class="barre"><div class="wrap">
+  <a href="mailto:contact@cgandp.com">contact@cgandp.com</a>
+  <span>Yaoundé : <a href="tel:+237693280566">+237 693 280 566</a> / <a href="tel:+237671041195">+237 671 041 195</a></span><span>Douala : <a href="tel:+237694463940">+237 694 463 940</a></span></div></div>
+<header class="haut"><div class="wrap haut-in">
+  <a href="index.php" class="logo"><img src="assets/logo-cga-ndp.jpg" alt="CGA NDP – Centre de gestion agréé MINFI, Nouvelle Dynamique Pour le Progrès"></a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu"><a href="index.php">Accueil</a><a href="services.php">Services</a><a href="sensibilisation.php">Sensibilisation</a><a href="blog.php">Actualités</a><a href="echeances.php">Échéances</a><a href="a-propos.php">À propos</a><a class="btn btn-rouge" href="rendez-vous.php">Prendre rendez-vous</a></nav>
+</div></header>
+<section class="bloc entete"><div class="wrap etroit"><h1>Demander un rendez-vous</h1><div class="intro"><div class="riche"><p>Remplissez ce formulaire. Nous confirmons le créneau par téléphone ou par e-mail.</p></div></div></div></section><section class="bloc sans-haut"><div class="wrap etroit"><form method="post" action="rendez-vous.php" class="form"><input type="hidden" name="csrf" value="e4e2fc56b8a029b4f05a0460cc1bef61"><div class="piege" aria-hidden="true"><label>Ne pas remplir <input name="site" tabindex="-1" autocomplete="off"></label></div><label>Nom et prénom <input name="nom" value="" required autocomplete="name"></label><label>Entreprise <input name="entreprise" value="" autocomplete="organization"></label><label>Téléphone <input name="telephone" type="tel" value="" required autocomplete="tel"></label><label>E-mail (facultatif) <input name="email" type="email" value="" autocomplete="email"></label><label>Agence <select name="agence"><option selected>Yaoundé</option><option>Douala</option></select></label><label>Motif <select name="motif"><option selected>Adhésion au CGA</option><option>Suivi fiscal</option><option>Suivi ou assistance comptable</option><option>Tenue comptable</option><option>Accompagnement administratif</option><option>Autre demande</option></select></label><label>Date souhaitée <input name="date_souhaitee" type="date" min="2026-11-25" value=""></label><label>Message (facultatif) <textarea name="message" rows="4" maxlength="1000"></textarea></label><button class="btn btn-rouge" type="submit">Envoyer ma demande</button></form></div></section><footer class="pied"><div class="wrap">
+  <div class="pied-in">
+    <div><div class="marque">CGA NDP</div>
+      <p>Centre de Gestion Agréé MINFI, Nouvelle Dynamique Pour le Progrès.<br>Arrêté n° 00000643/MINFI/DGI/LRI/CSR du 07 août 2023.</p>
+      <p>Gestion comptable, administrative et fiscale, audit, montage DAO, organisation des entreprises, formations.</p></div>
+    <div><h4>Navigation</h4><ul>
+      <li><a href="index.php">Accueil</a></li><li><a href="index.php#avantages">Avantages</a></li><li><a href="services.php">Services</a></li><li><a href="sensibilisation.php">Sensibilisation</a></li><li><a href="blog.php">Actualités</a></li><li><a href="echeances.php">Échéances</a></li><li><a href="temoignages.php">Témoignages</a></li><li><a href="a-propos.php">À propos</a></li><li><a href="index.php#agences">Agences</a></li><li><a href="rendez-vous.php">Prendre rendez-vous</a></li></ul></div>
+    <div><h4>Nous joindre</h4><ul>
+      <li><a href="mailto:contact@cgandp.com">contact@cgandp.com</a></li>
+      <li>Yaoundé : <a href="tel:+237693280566">+237 693 280 566</a> / <a href="tel:+237671041195">+237 671 041 195</a></li><li>Douala : <a href="tel:+237694463940">+237 694 463 940</a></li>      <li>Centre de Gestion Agréé NDP</li>      <li class="reseaux"><a href="https://www.facebook.com/share/1KJV5hsNQE/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">Facebook</a></li></ul></div>
+  </div>
+  <p class="bas">© 2026 CGA NDP. Tous droits réservés.</p>
+</div></footer>
+<a class="wa" href="https://wa.me/237693280566?text=Bonjour%20CGA%20NDP" aria-label="Nous écrire sur WhatsApp">WhatsApp</a><aside class="flottant" aria-label="−50 %">
+  <strong>−50 %</strong><span>sur l’IGS et le droit de licence en adhérant au CGA</span>
+  <a href="rendez-vous.php">Prendre rendez-vous</a></aside><script>(function(){var b=document.querySelector('.burger'),n=document.getElementById('menu');if(!b||!n)return;b.addEventListener('click',function(){var o=n.classList.toggle('ouvert');b.setAttribute('aria-expanded',o)});n.addEventListener('click',function(e){if(e.target.tagName==='A'){n.classList.remove('ouvert');b.setAttribute('aria-expanded','false')}})})();</script>
+</body></html>

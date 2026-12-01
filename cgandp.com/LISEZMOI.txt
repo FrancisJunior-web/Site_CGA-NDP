@@ -1,0 +1,37 @@
+SITE CGA NDP – cgandp.com – VERSION 2 (novembre 2026)
+
+Le site se gère entièrement depuis l'espace administration : votresite/admin
+(identifiant : admin ; mot de passe : celui de config.php, tant que vous ne l'avez pas changé dans « Paramètres du site »).
+
+CE QUI SE MODIFIE SANS TOUCHER AU CODE
+- Pages et rubriques : chaque page est une suite de blocs (titre d'ouverture, texte libre, colonnes, chiffres clés,
+  questions fréquentes, galerie, appel à l'action, éléments automatiques). Modifier, déplacer (↑ ↓), masquer, dupliquer,
+  supprimer, ajouter. Créer de nouvelles pages et choisir ce qui apparaît dans le menu et le pied de page.
+- Services : ajouter, rédiger (éditeur visuel), illustrer (image principale, images et vidéos dans le texte, galerie),
+  masquer, réordonner, supprimer.
+- Actualités : éditeur visuel, image de couverture, vidéos.
+- Médiathèque : images (réduites automatiquement à 1 920 px), vidéos MP4/WebM/MOV, documents PDF/Word/Excel/PowerPoint.
+  Vidéos longues : publiez-les sur YouTube ou Facebook et collez le lien (bouton « Vidéo » de l'éditeur).
+- Simulateur IGS : barème (classes ajoutables), plafonds du régime du réel par type d'activité, abattement CGA,
+  multiplicateurs et règles du droit de licence, classes « représentation », tous les textes. Historique des versions
+  avec retour arrière en un clic.
+- Paramètres du site : e-mail de réception, WhatsApp, agences (adresses, téléphones, plan Google Maps), réseaux sociaux,
+  logo, icône, pied de page, encart rouge, motifs du formulaire de rendez-vous, cartes « Qui pilote le CGA NDP »,
+  document offert aux visiteurs, mot de passe de l'administration.
+
+Mots-clés utilisables dans les textes : {{cotisation_min}}, {{abattement}}, {{classes_representation}}, {{nb_classes}},
+{{president}}, {{annee}}. Ils sont remplacés automatiquement par la valeur à jour.
+
+SÉCURITÉ
+- Le texte saisi est nettoyé à l'enregistrement : scripts, codes cachés et liens dangereux sont retirés.
+- 5 essais de connexion ratés en 15 minutes bloquent la connexion pendant 15 minutes.
+- Déconnexion automatique après 2 heures d'inactivité.
+- Mot de passe oublié : dans phpMyAdmin, table « parametres », supprimez la ligne dont la clé est « admin ».
+  Le mot de passe de config.php redevient valable.
+
+DOSSIERS À LAISSER EN ÉCRITURE (droits 755)
+uploads (et ses sous-dossiers) et ressources.
+
+config.php ne contient plus que l'accès à la base et le mot de passe de départ : les autres valeurs qu'il contient
+servent uniquement de valeurs initiales, la première fois. Ensuite, tout se règle dans l'administration.
+Le site demande PHP 7.4 ou plus récent (8.3 conseillé).
