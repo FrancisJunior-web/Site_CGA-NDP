@@ -626,3 +626,5 @@ html.js .flottant.visible{opacity:1;transform:none;pointer-events:auto}
 /* Grands écrans : menu de 1028 px (logo 199 + écart 20 + menu 1028 + marges 48 = 1295) */
 @media(min-width:1241px){.haut-in,.barre .wrap{max-width:1295px}}
 @media(min-width:1310px){nav#menu{width:1028px;flex:none}.nav-liste{justify-content:space-between}}
+/* Bande de contact : e-mail à gauche, numéros à droite */
+.barre .barre-mail{margin-right:auto}
