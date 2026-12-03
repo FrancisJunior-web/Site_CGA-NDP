@@ -1,10 +1,11 @@
 <?php
 require __DIR__ . '/inc/bootstrap.php';
 $s = null;
-try { $q = db()->prepare('SELECT * FROM services WHERE slug = ? AND actif = 1'); $q->execute([(string)($_GET['s'] ?? '')]); $s = $q->fetch(PDO::FETCH_ASSOC); } catch (Throwable $e) {}
-if (!$s) { header('Location: services.php'); exit; }
+try { $q = db()->prepare('SELECT * FROM services WHERE slug = ? AND actif = 1'); $q->execute([(string)($_GET['s'] ?? '')]); $s = $q->fetch(PDO::FETCH_ASSOC); } catch (Throwable $e) { header('Location: services.php'); exit; }
+if (!$s) page_introuvable();
 $o = json_decode((string)$s['options'], true) ?: [];
 $titre = (($o['titre_seo'] ?? '') ?: $s['titre'] . ' – CGA NDP'); $description = $s['resume'] ?: null;
+if (!empty($s['image'])) $ogImage = url_site() . '/' . ltrim($s['image'], '/');
 require __DIR__ . '/inc/header.php';
 $gal = array_filter((array)($o['galerie'] ?? []), 'is_string');
 $autres = array_values(array_filter(services_menu(), function ($x) use ($s) { return $x['slug'] !== $s['slug']; }));
@@ -14,7 +15,7 @@ echo entete_page($s['titre'], [['Services', 'services.php'], [$s['titre'], null]
   <article class="detail-corps">
     <?php if ($s['image']): ?><figure class="img-large"><img src="<?= h(miniature($s['image'], 1200)) ?>" alt="<?= h($s['titre']) ?>" width="1200" height="675"></figure><?php endif; ?>
     <?= riche($s['contenu']) ?>
-    <?php if ($gal): ?><div class="galerie"><?php foreach ($gal as $f): ?><a href="<?= h($f) ?>" target="_blank" rel="noopener"><img src="<?= h(miniature($f, 640)) ?>" alt="" loading="lazy"></a><?php endforeach; ?></div><?php endif; ?>
+    <?php if ($gal): ?><div class="galerie"><?php foreach (array_values($gal) as $i => $f): ?><a href="<?= h($f) ?>" target="_blank" rel="noopener"><img src="<?= h(miniature($f, 640)) ?>" alt="<?= h($s['titre'] . ' – photo ' . ($i + 1)) ?>" loading="lazy"></a><?php endforeach; ?></div><?php endif; ?>
     <p class="detail-cta"><a class="btn btn-rouge" href="<?= h(($o['lien_bouton'] ?? '') ?: 'rendez-vous.php') ?>"><?= h(($o['texte_bouton'] ?? '') ?: 'Demander un rendez-vous') ?></a></p>
   </article>
   <aside class="detail-aside">

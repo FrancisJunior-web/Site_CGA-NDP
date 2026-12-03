@@ -17,7 +17,7 @@ $menu = pages_liste('menu'); $svcMenu = services_menu();
 <title><?= h($titre) ?></title>
 <meta name="description" content="<?= h($description) ?>">
 <meta name="theme-color" content="#102544">
-<?php if (!empty($sansFlottant) || $estAdmin): ?><meta name="robots" content="noindex, nofollow"><?php else: ?>
+<?php if (!empty($sansFlottant) || !empty($sansIndex) || $estAdmin): ?><meta name="robots" content="noindex, nofollow"><?php else: ?>
 <link rel="canonical" href="<?= h($canon) ?>">
 <meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="<?= h(site('marque')) ?>">
 <meta property="og:title" content="<?= h($titre) ?>"><meta property="og:description" content="<?= h($description) ?>"><meta property="og:url" content="<?= h($canon) ?>"><meta property="og:image" content="<?= h($ogImage) ?>">

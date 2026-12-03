@@ -615,3 +615,11 @@ html.js .flottant.visible{opacity:1;transform:none;pointer-events:auto}
   /* chiffres */
   .chiffre strong{font-size:1.9rem}.chiffre>span{font-size:.8rem}
 }
+
+/* Menu du haut : un intitulé par ligne, resserré sur les petits écrans d’ordinateur */
+@media(min-width:981px){.nav-lien,.nav-cta .btn{white-space:nowrap}.nav-lien{padding:.6em .55em}.nav-lien::after{left:.55em;right:.55em}}
+@media(min-width:981px) and (max-width:1240px){
+  .haut-in{gap:12px}.logo img,.haut.is-scrolled .logo img{height:42px}
+  .nav-liste{gap:0}.nav-lien{padding:.6em .42em;font-size:.86rem}.nav-lien::after{left:.42em;right:.42em}
+  .nav-cta{margin-left:6px}.nav-cta .btn{padding:.6em .9em;font-size:.84rem}
+}

@@ -90,7 +90,37 @@ function fil_ariane(array $etapes, string $base = ''): string {
   foreach ($etapes as $i => $e) {
     $h .= '<li' . ($i === $n - 1 ? ' aria-current="page"' : '') . '>' . ($e[1] && $i < $n - 1 ? '<a href="' . h($e[1]) . '">' . h($e[0]) . '</a>' : '<span>' . h($e[0]) . '</span>') . '</li>';
   }
-  return $h . '</ol></nav>';
+  $liste = [['@type' => 'ListItem', 'position' => 1, 'name' => 'Accueil', 'item' => url_site() . '/']];
+  foreach ($etapes as $i => $e) {
+    $el = ['@type' => 'ListItem', 'position' => $i + 2, 'name' => (string)$e[0]];
+    if ($e[1] && $i < $n - 1) $el['item'] = url_site() . '/' . ltrim((string)$e[1], '/');
+    $liste[] = $el;
+  }
+  $json = json_encode(['@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => $liste], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG);
+  return $h . '</ol></nav><script type="application/ld+json">' . $json . '</script>';
+}
+
+/** Texte court pour la balise description : sans HTML, coupé à la fin d'un mot. */
+function resume_court(string $t, int $max = 160): string {
+  $t = trim((string)preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags($t), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
+  if (mb_strlen($t) <= $max) return $t;
+  $c = mb_substr($t, 0, $max);
+  $p = mb_strrpos($c, ' ');
+  return rtrim($p ? mb_substr($c, 0, $p) : $c, ' ,;:.') . '…';
+}
+
+/** Répond par une vraie erreur 404, pour que les moteurs n'indexent pas les adresses inexistantes. */
+function page_introuvable(): void {
+  http_response_code(404);
+  $base = rtrim(str_replace('\\', '/', dirname((string)($_SERVER['SCRIPT_NAME'] ?? '/'))), '/') . '/';
+  $titre = 'Page introuvable – CGA NDP';
+  $description = null;
+  $sansIndex = true;
+  require __DIR__ . '/header.php';
+  echo '<section class="page-hero"><div class="wrap"><h1>Page introuvable</h1><div class="intro"><p>L’adresse demandée n’existe pas ou n’existe plus.</p></div></div></section>'
+    . '<section class="bloc"><div class="wrap etroit"><p><a class="btn btn-bleu" href="' . h($base) . 'index.php">Retour à l’accueil</a></p></div></section>';
+  require __DIR__ . '/footer.php';
+  exit;
 }
 
 /** Bandeau d'en-tête commun aux pages intérieures. $meta : HTML déjà échappé affiché sous le titre. */
