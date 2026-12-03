@@ -1,8 +1,8 @@
 <?php
 require __DIR__ . '/inc/bootstrap.php';
 $e = null;
-try { $q = db()->prepare('SELECT * FROM evenements WHERE id = ? AND actif = 1'); $q->execute([(int)($_GET['id'] ?? 0)]); $e = $q->fetch(PDO::FETCH_ASSOC); } catch (Throwable $x) {}
-if (!$e) { header('Location: sensibilisation.php'); exit; }
+try { $q = db()->prepare('SELECT * FROM evenements WHERE id = ? AND actif = 1'); $q->execute([(int)($_GET['id'] ?? 0)]); $e = $q->fetch(PDO::FETCH_ASSOC); } catch (Throwable $x) { header('Location: sensibilisation.php'); exit; }
+if (!$e) page_introuvable();
 $passe = $e['date_evt'] < date('Y-m-d');
 $q = db()->prepare('SELECT fichier FROM evenement_photos WHERE evenement_id = ? ORDER BY id'); $q->execute([$e['id']]); $photos = $q->fetchAll(PDO::FETCH_COLUMN);
 $v = ['nom' => '', 'entreprise' => '', 'telephone' => '', 'email' => '', 'nb' => '1']; $err = []; $ok = false; $deja = false;
@@ -32,6 +32,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$passe && $e['inscription']) {
   }
 }
 $titre = $e['titre'] . ' – CGA NDP';
+$description = resume_court((string)$e['description']) ?: resume_court($e['titre'] . ' – ' . $e['type'] . ($e['lieu'] ? ' à ' . $e['lieu'] : '') . ', ' . date_longue(new DateTimeImmutable($e['date_evt'])) . '.');
+if ($photos) $ogImage = url_site() . '/uploads/evenements/' . $photos[0];
 require __DIR__ . '/inc/header.php';
 $meta = '<ul class="meta-chips"><li><span class="pastille' . ($passe ? '' : ' pastille-or') . '">' . ($passe ? 'Terminé' : 'À venir') . '</span></li>'
   . '<li>' . ico('calendrier') . h(date_longue(new DateTimeImmutable($e['date_evt']))) . '</li>'

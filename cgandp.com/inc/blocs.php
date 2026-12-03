@@ -141,7 +141,7 @@ function afficher_bloc(array $b, array $ctx = []): string {
       foreach ($cols as $c) {
         $cl = $style === 'abat' ? 'abat' : ($style === 'cadre' ? 'cadre offre' : 'colonne');
         $g .= '<div class="' . $cl . '">';
-        if (!empty($c['image'])) $g .= '<img class="col-img" src="' . h($base . $c['image']) . '" alt="" loading="lazy">';
+        if (!empty($c['image'])) $g .= '<img class="col-img" src="' . h($base . $c['image']) . '" alt="' . txt($c['titre'] ?? '') . '" loading="lazy">';
         if (($c['gros'] ?? '') !== '') $g .= '<strong>' . txt($c['gros']) . '</strong>';
         if (($c['titre'] ?? '') !== '') $g .= "<$ht>" . txt($c['titre']) . "</$ht>";
         if (($c['contenu'] ?? '') !== '') $g .= '<div class="riche">' . jetons((string)$c['contenu']) . '</div>';
@@ -162,7 +162,8 @@ function afficher_bloc(array $b, array $ctx = []): string {
 
     case 'galerie':
       $im = '';
-      foreach ((array)($o['images'] ?? []) as $f) if (is_string($f) && $f !== '') $im .= '<a href="' . h($base . $f) . '" target="_blank" rel="noopener"><img src="' . h($base . $f) . '" alt="" loading="lazy"></a>';
+      $no = 0;
+      foreach ((array)($o['images'] ?? []) as $f) if (is_string($f) && $f !== '') $im .= '<a href="' . h($base . $f) . '" target="_blank" rel="noopener"><img src="' . h($base . $f) . '" alt="' . txt((trim((string)($b['titre'] ?? '')) ?: 'Galerie CGA NDP') . ' – photo ' . (++$no)) . '" loading="lazy"></a>';
       return $im ? section_ouvrir($b, $o) . titre_bloc($b, $o) . riche($b['contenu']) . '<div class="galerie">' . $im . '</div></div></section>' : '';
 
     case 'module':
