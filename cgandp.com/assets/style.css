@@ -623,5 +623,6 @@ html.js .flottant.visible{opacity:1;transform:none;pointer-events:auto}
   .nav-liste{gap:0}.nav-lien{padding:.6em .42em;font-size:.86rem}.nav-lien::after{left:.42em;right:.42em}
   .nav-cta{margin-left:6px}.nav-cta .btn{padding:.6em .9em;font-size:.84rem}
 }
-/* Grands écrans : en-tête plus large que le contenu pour aérer le menu */
-@media(min-width:1241px){.haut-in,.barre .wrap{max-width:1360px}}
+/* Grands écrans : menu de 1028 px (logo 199 + écart 20 + menu 1028 + marges 48 = 1295) */
+@media(min-width:1241px){.haut-in,.barre .wrap{max-width:1295px}}
+@media(min-width:1310px){nav#menu{width:1028px;flex:none}.nav-liste{justify-content:space-between}}
